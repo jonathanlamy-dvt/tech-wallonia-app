@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tech-wallonia-app
+  title: tech-wallonia-app
+  annotations:
+    janus-idp.io/tekton: tech-wallonia-app
+    tektonci/build-namespace: demo
+    tekton.dev/cicd : "true"
+    quay.io/repository-slug: pminkows/tech-wallonia-app
+    github.com/project-slug: jonathanlamy-dvt/tech-wallonia-app
+    sonarqube.org/project-key: jonathanlamy-dvt_tech-wallonia-app
+    backstage.io/kubernetes-id: tech-wallonia-app
+    backstage.io/techdocs-ref: dir:.
+    argocd/app-name: tech-wallonia-app
+    prometheus.io/rule: container_memory_usage_bytes{pod=~"tech-wallonia-app-.*"}|pod,rate(container_cpu_usage_seconds_total{pod=~"tech-wallonia-app-.*"}[5m])|pod
+  links:
+    - url: https://devspaces.apps.lab.innovative-tech.be#https://github.com/jonathanlamy-dvt/tech-wallonia-app
+      title: 🚀 Develop App
+      icon: launch
+  tags:
+    - spring-boot
+    - java
+    - maven
+    - tekton
+    - argocd
+    - renovate
+    - sonarqube
+spec:
+  type: service
+  owner: piomin
+  lifecycle: experimental
